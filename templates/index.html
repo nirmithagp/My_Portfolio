@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nirmitha G P | AI/ML Developer | Fresher</title>
+    <meta name="description" content="Portfolio of Nirmitha G P — Recent B.E graduate and AI/ML Developer seeking opportunities in Software Engineering, AI, and Machine Learning." />
+    <meta name="keywords" content="Software Engineer, AI/ML Developer, Python, FastAPI, Machine Learning, Portfolio" />
+    <meta name="author" content="Nirmitha G P" />
+    <meta property="og:title" content="Nirmitha G P | Portfolio" />
+    <meta property="og:description" content="Software Engineer & AI/ML Developer" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body class="bg-[#0a0a0a] text-[#e0e0e0] font-['Inter'] antialiased">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="#" class="text-xl font-bold text-white tracking-tight">NG<span class="text-[#6366f1]">.</span></a>
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-[#a0a0a0]">
+                <a href="#about" class="nav-link hover:text-white transition-colors">About</a>
+                <a href="#skills" class="nav-link hover:text-white transition-colors">Skills</a>
+                <a href="#projects" class="nav-link hover:text-white transition-colors">Projects</a>
+                <a href="#education" class="nav-link hover:text-white transition-colors">Education</a>
+                <a href="#certifications" class="nav-link hover:text-white transition-colors">Certifications</a>
+                <a href="#contact" class="nav-link hover:text-white transition-colors">Contact</a>
+            </div>
+            <button id="menuToggle" class="md:hidden text-white text-2xl" aria-label="Toggle menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="fixed inset-0 bg-[#0a0a0a]/95 backdrop-blur-xl z-40 hidden flex-col items-center justify-center gap-8 text-xl">
+        <a href="#about" class="mobile-link text-[#a0a0a0] hover:text-white transition-colors">About</a>
+        <a href="#skills" class="mobile-link text-[#a0a0a0] hover:text-white transition-colors">Skills</a>
+        <a href="#projects" class="mobile-link text-[#a0a0a0] hover:text-white transition-colors">Projects</a>
+        <a href="#education" class="mobile-link text-[#a0a0a0] hover:text-white transition-colors">Education</a>
+        <a href="#certifications" class="mobile-link text-[#a0a0a0] hover:text-white transition-colors">Certifications</a>
+        <a href="#contact" class="mobile-link text-[#a0a0a0] hover:text-white transition-colors">Contact</a>
+        <button id="menuClose" class="absolute top-6 right-6 text-white text-3xl" aria-label="Close menu">&times;</button>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero" class="min-h-screen flex items-center justify-center relative overflow-hidden px-6">
+        <div class="hero-glow"></div>
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <div class="hero-avatar mx-auto mb-8 relative">
+                <div class="w-28 h-28 rounded-full bg-gradient-to-br from-[#6366f1] to-[#a855f7] p-[2px] mx-auto">
+                    <div class="w-full h-full rounded-full bg-[#0a0a0a] flex items-center justify-center text-4xl font-bold text-white">
+                        NG
+                    </div>
+                </div>
+                <span class="absolute -top-1 -right-1 md:right-8 w-5 h-5 rounded-full bg-green-500 border-2 border-[#0a0a0a] flex items-center justify-center" title="Open to Work">
+                    <span class="w-2 h-2 rounded-full bg-white animate-ping absolute"></span>
+                    <span class="w-2 h-2 rounded-full bg-white relative"></span>
+                </span>
+            </div>
+            <div class="flex items-center justify-center gap-2 mb-4 reveal">
+                <span class="px-3 py-1 text-xs rounded-full bg-green-500/10 text-green-400 border border-green-500/20 font-medium">#OpenToWork</span>
+                <span class="px-3 py-1 text-xs rounded-full bg-[#6366f1]/10 text-[#a78bfa] border border-[#6366f1]/20 font-medium">Fresher</span>
+            </div>
+            <p class="text-[#6366f1] font-medium text-sm tracking-widest uppercase mb-4 reveal">AI/ML Developer | Recent Graduate</p>
+            <h1 class="text-5xl md:text-7xl font-bold text-white leading-tight mb-6 reveal">
+                Nirmitha<br/><span class="text-transparent bg-clip-text bg-gradient-to-r from-[#6366f1] to-[#a855f7]">G P</span>
+            </h1>
+            <p class="text-lg md:text-xl text-[#a0a0a0] max-w-2xl mx-auto mb-10 reveal">
+                Recent B.E graduate passionate about AI, ML, and software development. Eager to build intelligent systems and contribute to impactful projects at forward-thinking companies.
+            </p>
+            <div class="flex flex-wrap gap-4 justify-center reveal">
+                <a href="{{ url_for('static', filename='resume.pdf')}}" class="px-8 py-3.5 rounded-xl bg-gradient-to-r from-[#6366f1] to-[#a855f7] text-white font-medium text-sm hover:shadow-lg hover:shadow-[#6366f1]/25 transition-all duration-300 hover:-translate-y-0.5">
+                    <i class="fas fa-download mr-2"></i>Download Resume
+                </a>
+                <a href="#contact" class="px-8 py-3.5 rounded-xl border border-[#2a2a2a] text-white font-medium text-sm hover:bg-white/5 transition-all duration-300 hover:border-[#6366f1]/50">
+                    <i class="fas fa-paper-plane mr-2"></i>Get in Touch
+                </a>
+            </div>
+            <div class="mt-12 flex justify-center gap-6 text-[#a0a0a0] reveal">
+                <a href="https://github.com/nirmithagp" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors text-xl" aria-label="GitHub">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/nirmitha-g-p-8685632a0" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors text-xl" aria-label="LinkedIn">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="mailto:nirmithagp2022@gmail.com" class="hover:text-white transition-colors text-xl" aria-label="Email">
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
+            <i class="fas fa-chevron-down text-[#2a2a2a] text-xl"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 px-6">
+        <div class="max-w-6xl mx-auto">
+            <p class="text-[#6366f1] font-medium text-sm tracking-widest uppercase mb-2 reveal">About Me</p>
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-12 reveal">Building Skills,<br/>Chasing Impact</h2>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="reveal">
+                    <p class="text-[#a0a0a0] leading-relaxed mb-6">
+                        I'm a recent B.E graduate in Computer Science (AI & ML) actively seeking opportunities as a Software Engineer or AI/ML Developer. Through academic projects and internships, I've built a strong foundation in Python, machine learning, deep learning, NLP, and full-stack development.
+                    </p>
+                    <p class="text-[#a0a0a0] leading-relaxed">
+                        I'm passionate about solving real-world problems with AI and writing clean, scalable code. I'm looking for a role where I can learn, contribute, and grow alongside experienced engineers while building products that matter.
+                    </p>
+                </div>
+                <div class="grid grid-cols-2 gap-4 reveal">
+                    <div class="glass-card p-6 rounded-xl">
+                        <p class="text-3xl font-bold text-white mb-1">Fresher</p>
+                        <p class="text-sm text-[#a0a0a0]">Ready to contribute</p>
+                    </div>
+                    <div class="glass-card p-6 rounded-xl">
+                        <p class="text-3xl font-bold text-white mb-1">15+</p>
+                        <p class="text-sm text-[#a0a0a0]">Projects Built</p>
+                    </div>
+                    <div class="glass-card p-6 rounded-xl">
+                        <p class="text-3xl font-bold text-white mb-1">10+</p>
+                        <p class="text-sm text-[#a0a0a0]">Tech Stack</p>
+                    </div>
+                    <div class="glass-card p-6 rounded-xl">
+                        <p class="text-3xl font-bold text-white mb-1">4</p>
+                        <p class="text-sm text-[#a0a0a0]">Certifications</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-24 px-6 bg-[#0d0d0d]">
+        <div class="max-w-6xl mx-auto">
+            <p class="text-[#6366f1] font-medium text-sm tracking-widest uppercase mb-2 reveal">Technical Skills</p>
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-12 reveal">My Toolkit</h2>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {% for skill in skills %}
+                <div class="skill-card glass-card p-5 rounded-xl flex items-center justify-between reveal">
+                    <span class="text-white font-medium">{{ skill.name }}</span>
+                    <div class="flex items-center gap-3">
+                        
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 px-6">
+        <div class="max-w-6xl mx-auto">
+            <p class="text-[#6366f1] font-medium text-sm tracking-widest uppercase mb-2 reveal">Featured Work</p>
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-12 reveal">Projects</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                {% for project in projects %}
+                <div class="project-card glass-card rounded-2xl overflow-hidden group reveal">
+                    <div class="h-48 bg-gradient-to-br from-[#6366f1]/10 to-[#a855f7]/10 flex items-center justify-center relative overflow-hidden">
+                        <div class="project-icon text-5xl text-[#6366f1]/30 group-hover:scale-110 transition-transform duration-500">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-3">{{ project.title }}</h3>
+                        <p class="text-[#a0a0a0] text-sm leading-relaxed mb-4">{{ project.description }}</p>
+                        <div class="flex flex-wrap gap-2 mb-5">
+                            {% for tech in project.tech %}
+                            <span class="px-3 py-1 text-xs rounded-full bg-[#6366f1]/10 text-[#a78bfa] border border-[#6366f1]/20">{{ tech }}</span>
+                            {% endfor %}
+                        </div>
+                        <div class="flex gap-4">
+                            <a href="{{ project.github }}" target="_blank" rel="noopener noreferrer" class="text-sm text-[#a0a0a0] hover:text-white transition-colors">
+                                <i class="fab fa-github mr-1"></i> Code
+                            </a>
+                            <a href="{{ project.demo }}" target="_blank" rel="noopener noreferrer" class="text-sm text-[#a0a0a0] hover:text-white transition-colors">
+                                <i class="fas fa-external-link-alt mr-1"></i> Live Demo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Education & Experience Section -->
+    <section id="education" class="py-24 px-6 bg-[#0d0d0d]">
+        <div class="max-w-6xl mx-auto">
+            <p class="text-[#6366f1] font-medium text-sm tracking-widest uppercase mb-2 reveal">Background</p>
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-12 reveal">Education & Internships</h2>
+            <div class="relative">
+                <div class="absolute left-0 md:left-1/2 top-0 bottom-0 w-px bg-[#1a1a1a] -translate-x-0 md:-translate-x-1/2"></div>
+                <div class="space-y-12">
+                    {% for edu in education %}
+                    <div class="relative timeline-item reveal">
+                        <div class="flex flex-col md:flex-row gap-6 md:gap-12">
+                            <div class="md:w-1/2 md:text-right">
+                                <div class="glass-card p-6 rounded-xl">
+                                    <span class="text-xs text-[#a855f7] font-mono">{{ edu.period }}</span>
+                                    <h3 class="text-lg font-semibold text-white mt-1">{{ edu.degree }}</h3>
+                                    <p class="text-sm text-[#a855f7] mb-2">{{ edu.school }}</p>
+                                    <p class="text-sm text-[#a0a0a0] leading-relaxed">{{ edu.desc }}</p>
+                                </div>
+                            </div>
+                            <div class="md:w-1/2"></div>
+                        </div>
+                        <div class="absolute left-0 md:left-1/2 top-6 w-3 h-3 rounded-full bg-[#a855f7] -translate-x-1.5 md:-translate-x-1/2 border-2 border-[#0d0d0d]"></div>
+                    </div>
+                    {% endfor %}
+                    {% for exp in experience %}
+                    <div class="relative timeline-item reveal">
+                        <div class="flex flex-col md:flex-row gap-6 md:gap-12">
+                            <div class="md:w-1/2 md:text-right {% if loop.index % 2 == 0 %}md:order-2{% endif %}">
+                                <div class="glass-card p-6 rounded-xl">
+                                    <span class="text-xs text-[#6366f1] font-mono">{{ exp.period }}</span>
+                                    <h3 class="text-lg font-semibold text-white mt-1">{{ exp.role }}</h3>
+                                    <p class="text-sm text-[#6366f1] mb-2">{{ exp.company }}</p>
+                                    <p class="text-sm text-[#a0a0a0] leading-relaxed">{{ exp.desc }}</p>
+                                </div>
+                            </div>
+                            <div class="md:w-1/2 {% if loop.index % 2 == 0 %}md:order-1{% endif %}"></div>
+                        </div>
+                        <div class="absolute left-0 md:left-1/2 top-6 w-3 h-3 rounded-full bg-[#6366f1] -translate-x-1.5 md:-translate-x-1/2 border-2 border-[#0d0d0d]"></div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications" class="py-24 px-6">
+        <div class="max-w-6xl mx-auto">
+            <p class="text-[#6366f1] font-medium text-sm tracking-widest uppercase mb-2 reveal">Credentials</p>
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-12 reveal">Certifications</h2>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {% for cert in certifications %}
+                <div class="glass-card p-6 rounded-xl text-center hover:border-[#6366f1]/30 transition-all duration-300 reveal">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-[#6366f1]/20 to-[#a855f7]/20 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-certificate text-[#6366f1] text-xl"></i>
+                    </div>
+                    <p class="text-white text-sm font-medium">{{ cert }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 px-6 bg-[#0d0d0d]">
+        <div class="max-w-4xl mx-auto">
+            <p class="text-[#6366f1] font-medium text-sm tracking-widest uppercase mb-2 text-center reveal">Let's Connect</p>
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-12 text-center reveal">Get In Touch</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="reveal">
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-[#6366f1]/10 flex items-center justify-center text-[#6366f1]">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-[#a0a0a0]">Email</p>
+                                <a href="mailto:nirmithagp2022@gmail.com" class="text-white hover:text-[#6366f1] transition-colors">nirmithagp2022@gmail.com</a>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-[#6366f1]/10 flex items-center justify-center text-[#6366f1]">
+                                <i class="fab fa-linkedin-in"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-[#a0a0a0]">LinkedIn</p>
+                                <a href="https://www.linkedin.com/in/nirmitha-g-p-8685632a0" target="_blank" rel="noopener noreferrer" class="text-white hover:text-[#6366f1] transition-colors">https://www.linkedin.com/in/nirmitha-g-p-8685632a0</a>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-[#6366f1]/10 flex items-center justify-center text-[#6366f1]">
+                                <i class="fab fa-github"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-[#a0a0a0]">GitHub</p>
+                                <a href="https://github.com/nirmithagp" target="_blank" rel="noopener noreferrer" class="text-white hover:text-[#6366f1] transition-colors">github.com/nirmithagp</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal">
+                    <form id="contactForm" class="space-y-4">
+                        <input type="text" name="name" placeholder="Your Name" required
+                            class="w-full px-4 py-3 rounded-xl bg-[#1a1a1a] border border-[#2a2a2a] text-white placeholder-[#666] focus:outline-none focus:border-[#6366f1]/50 transition-colors text-sm" />
+                        <input type="email" name="email" placeholder="Your Email" required
+                            class="w-full px-4 py-3 rounded-xl bg-[#1a1a1a] border border-[#2a2a2a] text-white placeholder-[#666] focus:outline-none focus:border-[#6366f1]/50 transition-colors text-sm" />
+                        <textarea name="message" rows="4" placeholder="Your Message" required
+                            class="w-full px-4 py-3 rounded-xl bg-[#1a1a1a] border border-[#2a2a2a] text-white placeholder-[#666] focus:outline-none focus:border-[#6366f1]/50 transition-colors text-sm resize-none"></textarea>
+                        <button type="submit"
+                            class="w-full px-8 py-3.5 rounded-xl bg-gradient-to-r from-[#6366f1] to-[#a855f7] text-white font-medium text-sm hover:shadow-lg hover:shadow-[#6366f1]/25 transition-all duration-300">
+                            <i class="fas fa-paper-plane mr-2"></i>Send Message
+                        </button>
+                    </form>
+                    <div id="formSuccess" class="hidden mt-4 p-4 rounded-xl bg-green-500/10 border border-green-500/20 text-green-400 text-sm text-center">
+                        Message sent successfully!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 px-6 border-t border-[#1a1a1a]">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <p class="text-sm text-[#666]">&copy; 2026 Nirmitha G P. All rights reserved.</p>
+            <div class="flex gap-6 text-[#666]">
+                <a href="https://github.com/nirmithagp" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors" aria-label="GitHub">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/nirmitha-g-p-8685632a0" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors" aria-label="LinkedIn">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="mailto:nirmithagp2022@gmail.com" class="hover:text-white transition-colors" aria-label="Email">
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
