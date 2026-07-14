@@ -17,6 +17,7 @@
 </head>
 <body class="bg-[#0a0a0a] text-[#e0e0e0] font-['Inter'] antialiased">
     {% block content %}{% endblock %}
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
     {% block scripts %}{% endblock %}
 </body>
 </html>

@@ -30,25 +30,14 @@
                 <a href="#skills" class="nav-link hover:text-white transition-colors">Skills</a>
                 <a href="#projects" class="nav-link hover:text-white transition-colors">Projects</a>
                 <a href="#education" class="nav-link hover:text-white transition-colors">Education</a>
-                <a href="#certifications" class="nav-link hover:text-white transition-colors">Certifications</a>
                 <a href="#contact" class="nav-link hover:text-white transition-colors">Contact</a>
+                <a href="{{ url_for('login') }}" class="nav-link hover:text-white transition-colors">Login</a>
             </div>
             <button id="menuToggle" class="md:hidden text-white text-2xl" aria-label="Toggle menu">
                 <i class="fas fa-bars"></i>
             </button>
         </div>
     </nav>
-
-    <!-- Mobile Menu -->
-    <div id="mobileMenu" class="fixed inset-0 bg-[#0a0a0a]/95 backdrop-blur-xl z-40 hidden flex-col items-center justify-center gap-8 text-xl">
-        <a href="#about" class="mobile-link text-[#a0a0a0] hover:text-white transition-colors">About</a>
-        <a href="#skills" class="mobile-link text-[#a0a0a0] hover:text-white transition-colors">Skills</a>
-        <a href="#projects" class="mobile-link text-[#a0a0a0] hover:text-white transition-colors">Projects</a>
-        <a href="#education" class="mobile-link text-[#a0a0a0] hover:text-white transition-colors">Education</a>
-        <a href="#certifications" class="mobile-link text-[#a0a0a0] hover:text-white transition-colors">Certifications</a>
-        <a href="#contact" class="mobile-link text-[#a0a0a0] hover:text-white transition-colors">Contact</a>
-        <button id="menuClose" class="absolute top-6 right-6 text-white text-3xl" aria-label="Close menu">&times;</button>
-    </div>
 
     <!-- Hero Section -->
     <section id="hero" class="min-h-screen flex items-center justify-center relative overflow-hidden px-6">
@@ -77,8 +66,8 @@
                 Recent B.E graduate passionate about AI, ML, and software development. Eager to build intelligent systems and contribute to impactful projects at forward-thinking companies.
             </p>
             <div class="flex flex-wrap gap-4 justify-center reveal">
-                <a href="{{ url_for('static', filename='resume.pdf')}}" class="px-8 py-3.5 rounded-xl bg-gradient-to-r from-[#6366f1] to-[#a855f7] text-white font-medium text-sm hover:shadow-lg hover:shadow-[#6366f1]/25 transition-all duration-300 hover:-translate-y-0.5">
-                    <i class="fas fa-download mr-2"></i>Download Resume
+                <a href="{{ url_for('view_resume') }}" target="_blank" class="px-8 py-3.5 rounded-xl border border-[#2a2a2a] text-white">
+                    <i class="fas fa-eye mr-2"></i>View Resume
                 </a>
                 <a href="#contact" class="px-8 py-3.5 rounded-xl border border-[#2a2a2a] text-white font-medium text-sm hover:bg-white/5 transition-all duration-300 hover:border-[#6366f1]/50">
                     <i class="fas fa-paper-plane mr-2"></i>Get in Touch
@@ -237,23 +226,7 @@
         </div>
     </section>
 
-    <!-- Certifications Section -->
-    <section id="certifications" class="py-24 px-6">
-        <div class="max-w-6xl mx-auto">
-            <p class="text-[#6366f1] font-medium text-sm tracking-widest uppercase mb-2 reveal">Credentials</p>
-            <h2 class="text-3xl md:text-4xl font-bold text-white mb-12 reveal">Certifications</h2>
-            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                {% for cert in certifications %}
-                <div class="glass-card p-6 rounded-xl text-center hover:border-[#6366f1]/30 transition-all duration-300 reveal">
-                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-[#6366f1]/20 to-[#a855f7]/20 flex items-center justify-center mx-auto mb-4">
-                        <i class="fas fa-certificate text-[#6366f1] text-xl"></i>
-                    </div>
-                    <p class="text-white text-sm font-medium">{{ cert }}</p>
-                </div>
-                {% endfor %}
-            </div>
-        </div>
-    </section>
+   
 
     <!-- Contact Section -->
     <section id="contact" class="py-24 px-6 bg-[#0d0d0d]">

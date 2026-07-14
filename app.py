@@ -97,11 +97,6 @@ class Education(db.Model):
     desc = db.Column(db.Text, nullable=True)
 
 
-class Certification(db.Model):
-    id = db.Column(db.Integer, primary_key=True)
-    name = db.Column(db.String(256), nullable=False)
-
-
 class SocialLink(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     platform = db.Column(db.String(128), nullable=False)
@@ -212,11 +207,6 @@ def sync_education(text):
         db.session.add(Education(degree=degree, school=school, period=period, desc=desc))
 
 
-def sync_certifications(text):
-    db.session.query(Certification).delete()
-    for line in parse_lines(text):
-        db.session.add(Certification(name=line))
-
 
 def sync_social_links(text):
     db.session.query(SocialLink).delete()
@@ -274,7 +264,7 @@ def create_default_content():
             ("Deep Learning", "ai"),
             ("NLP", "ai"),
             ("LangChain", "ai"),
-            ("CrewAI", "ai"),
+            ("GenAI", "ai"),
             ("Git & GitHub", "tools"),
             ("HTML, CSS, JavaScript", "frontend"),
         ]
@@ -358,16 +348,7 @@ def create_default_content():
             )
         )
 
-    if Certification.query.count() == 0:
-        default_certs = [
-            "Python - GFG",
-            "Introduction to SQL – Simplilearn",
-            "Introduction to Agents - Hugging face",
-            "Intermediate to ML - Kaggle",
-            "Django - GFG",
-        ]
-        for name in default_certs:
-            db.session.add(Certification(name=name))
+   
 
     if SocialLink.query.count() == 0:
         db.session.add(
@@ -413,7 +394,6 @@ def index():
         projects=Project.query.order_by(Project.id.desc()).all(),
         experience=Experience.query.order_by(Experience.id.desc()).all(),
         education=Education.query.order_by(Education.id.desc()).all(),
-        certifications=Certification.query.all(),
         social_links=SocialLink.query.all(),
         current_year=datetime.utcnow().year,
     )
@@ -465,14 +445,12 @@ def admin_dashboard():
         projects_text = request.form.get("projects_text", "")
         experience_text = request.form.get("experience_text", "")
         education_text = request.form.get("education_text", "")
-        certifications_text = request.form.get("certifications_text", "")
         social_links_text = request.form.get("social_links_text", "")
 
         sync_skills(skills_text)
         sync_projects(projects_text)
         sync_experience(experience_text)
         sync_education(education_text)
-        sync_certifications(certifications_text)
         sync_social_links(social_links_text)
 
         resume_file = request.files.get("resume_file")
@@ -510,7 +488,6 @@ def admin_dashboard():
         education_text="\n".join(
             f"{item.degree}|{item.school}|{item.period or ''}|{item.desc or ''}" for item in Education.query.order_by(Education.id).all()
         ),
-        certifications_text="\n".join(item.name for item in Certification.query.order_by(Certification.id).all()),
         social_links_text="\n".join(
             f"{item.platform}|{item.url}|{item.icon or ''}" for item in SocialLink.query.order_by(SocialLink.id).all()
         ),
@@ -519,10 +496,11 @@ def admin_dashboard():
 
 @app.route("/resume")
 def view_resume():
-    portfolio = get_portfolio()
-    if portfolio.resume_filename:
-        return redirect(url_for("static", filename=f"uploads/{portfolio.resume_filename}"))
-    return redirect(url_for("index"))
+    pdf_url = url_for(
+        "static",
+        filename="uploads/Nirmitha GP_Resume_MVIT2.pdf"
+    )
+    return render_template("resume.html", pdf_url=pdf_url)
 
 
 @app.route("/download_resume")
@@ -532,8 +510,9 @@ def download_resume():
         return send_from_directory(
             app.config["UPLOAD_FOLDER"], portfolio.resume_filename, as_attachment=True, download_name="resume.pdf"
         )
-    return redirect(url_for("index"))
-
+    return send_from_directory(
+        os.path.join(BASE_DIR, "static"), "uploads/Nirmitha GP_Resume_MVIT2.pdf", as_attachment=True, download_name="resume.pdf"
+    )
 
 @app.route("/contact", methods=["POST"])
 def contact():
@@ -553,3 +532,7 @@ with app.app_context():
 
 if __name__ == "__main__":
     app.run(debug=True, host="0.0.0.0", port=5000)
+
+
+
+
